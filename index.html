@@ -47,6 +47,9 @@ tr.first td{border-top:2px solid var(--line)}
 tr.paid td{color:var(--paid)}
 tr.p2 td{background:var(--p2-soft)}
 tfoot td{font-weight:700;background:var(--accent-soft)}
+td.grand{font-size:1.15rem;background:var(--accent);color:var(--card)}
+.bar .tot{background:var(--accent-soft);border:2px solid var(--accent);border-radius:8px;padding:8px 14px}
+.bar .tot .big{color:var(--accent)}
 .chip{font-size:.72rem;padding:1px 7px;border-radius:99px;font-weight:600;white-space:nowrap}
 .chip.due{background:var(--accent-soft);color:var(--accent)}
 .chip.paid{background:var(--line);color:var(--paid)}
@@ -59,14 +62,14 @@ tfoot td{font-weight:700;background:var(--accent-soft)}
   <p class="lead">O linie pentru fiecare distribuție de marți. Regula distribuției: legumele, o sticlă de lapte de 2 l și 10 ouă. Unde nu e notă, distribuția a fost după regulă; în note stau abaterile. Abonamentul lunii stă pe prima distribuție din lună.</p>
 
   <div class="bar" id="bar">
-    <div><span class="k">De plată</span><span class="big" id="total">0 lei</span><span class="sub" id="totalN">se calculează</span></div>
+    <div class="tot"><span class="k">Total de plată</span><span class="big" id="total">0 lei</span><span class="sub" id="totalN">se calculează</span></div>
   </div>
 
   <div class="scroll">
     <table>
       <thead><tr><th>Data</th><th>Lapte</th><th>Ouă</th><th>Brânză</th><th>Altele</th><th>Abonament</th><th>Total</th><th>Stare</th><th>Note</th></tr></thead>
       <tbody id="rows"><tr><td colspan="9">Distribuțiile se încarcă.</td></tr></tbody>
-      <tfoot><tr><td>De plată</td><td class="n" id="fL"></td><td class="n" id="fO"></td><td class="n" id="fB"></td><td class="n" id="fX"></td><td class="n" id="fA"></td><td class="n" id="fT"></td><td></td><td></td></tr>
+      <tfoot><tr><td id="fLabel">Total de plată</td><td class="n" id="fL"></td><td class="n" id="fO"></td><td class="n" id="fB"></td><td class="n" id="fX"></td><td class="n" id="fA"></td><td class="n grand" id="fT"></td><td></td><td></td></tr>
         <tr id="avRow" hidden><td colspan="6" id="avTxt"></td><td class="n" id="avSum"></td><td></td><td></td></tr>
         <tr id="restRow" hidden><td colspan="6">Rămas de plată</td><td class="n" id="restSum"></td><td></td><td></td></tr></tfoot>
     </table>
@@ -106,6 +109,7 @@ function render(){
   const T = f.reduce((a,b)=>a+b,0);
   ["fL","fO","fB","fX","fA"].forEach((id,j)=>document.getElementById(id).textContent = lei(f[j]));
   document.getElementById("fT").textContent = lei(T);
+  document.getElementById("fLabel").textContent = "Total de plată" + (deplata.length ? ", " + deplata.join(", ") : "");
   // Ce s-a plătit peste lunile unei plăți e avans pentru lunile încă neplătite.
   // Avansul e net: ce s-a plătit în plus la o plată se scade din ce a lipsit la alta.
   const avansuri = DATE.plati.filter(p=>p.avans>0);
